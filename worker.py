@@ -54,8 +54,3 @@ def edit(pipe,data):
     return dict(jpeg=encode(output),gpu=torch.cuda.get_device_name(0),model=name,seed=seed,
         inference_seconds=round(elapsed,2),peak_torch_GiB=round(torch.cuda.max_memory_allocated()/2**30,2))
 
-if __name__=="__main__":
-    import runpod
-    print("Loading",name,torch.cuda.get_device_name(0))
-    pipeline=load()
-    runpod.serverless.start({"handler":lambda job: edit(pipeline,job["input"])})
